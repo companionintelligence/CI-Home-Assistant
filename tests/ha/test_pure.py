@@ -78,6 +78,10 @@ class CommandValidationTests(unittest.TestCase):
         self.assertIsNone(commands.validate({"command": "get_state", "entity_id": "light.kitchen"}, ALLOWED))
         self.assertIsNotNone(commands.validate({"command": "get_state", "entity_id": "kitchen"}, ALLOWED))
 
+    def test_get_state_limited_to_allowed_domains(self):
+        denied = commands.validate({"command": "get_state", "entity_id": "person.owner"}, ALLOWED)
+        self.assertIn("not allowed", denied)
+
     def test_call_service_limited_to_allowed_domains(self):
         ok = {"command": "call_service", "domain": "light", "service": "turn_on", "data": {"entity_id": "light.a"}}
         self.assertIsNone(commands.validate(ok, ALLOWED))

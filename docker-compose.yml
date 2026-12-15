@@ -6,7 +6,7 @@ services:
     environment:
       POSTGRES_DB: ci_voice
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD?POSTGRES_PASSWORD must be set}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set}
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./db/migrations:/docker-entrypoint-initdb.d:ro
@@ -35,7 +35,7 @@ services:
     volumes:
       - ollama_models:/root/.ollama
     ports:
-      - "11434:11434"
+      - "127.0.0.1:11434:11434"
     healthcheck:
       # The ollama image has no curl; the CLI talks to the local server.
       test: ["CMD", "ollama", "list"]
@@ -55,7 +55,7 @@ services:
     volumes:
       - speaches_models:/home/ubuntu/.cache/huggingface/hub
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
 
   # ── ci-server (OpenAI-compatible façade) ────────────────────────────────────
   ci-server:
@@ -76,8 +76,8 @@ services:
       DATABASE_URL: ${DATABASE_URL:-postgresql://postgres:${POSTGRES_PASSWORD}@postgres:5432/ci_voice}
       REDIS_URL: redis://redis:6379
       OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434}
-      MASTER_API_KEY: ${MASTER_API_KEY?MASTER_API_KEY must be set}
-      JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
+      MASTER_API_KEY: ${MASTER_API_KEY:?MASTER_API_KEY must be set}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set}
       CORS_ORIGINS: ${CORS_ORIGINS:-*}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       CI_MODEL: ${CI_MODEL:-ollama:llama3.2}
@@ -92,7 +92,7 @@ services:
       CI_MEMORY_RECALL: ${CI_MEMORY_RECALL:-true}
       CI_MEMORY_SAVE_TURNS: ${CI_MEMORY_SAVE_TURNS:-true}
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     # Healthcheck is defined in ci-server/Dockerfile (Node fetch; the image has no curl).
 
   # ── Voice Bridge (Wyoming server for Home Assistant) ───────────────────────
@@ -106,7 +106,7 @@ services:
         condition: service_healthy
     environment:
       CI_SERVER_URL: http://ci-server:8080
-      CI_SERVER_API_KEY: ${MASTER_API_KEY?MASTER_API_KEY must be set}
+      CI_SERVER_API_KEY: ${MASTER_API_KEY:?MASTER_API_KEY must be set}
       CI_MODEL: ${CI_MODEL:-ollama:llama3.2}
       CI_STT_MODEL: ${CI_STT_MODEL:-whisper-1}
       CI_TTS_MODEL: ${CI_TTS_MODEL:-tts-1}

@@ -103,11 +103,16 @@ faster-whisper and Piper add-ons for speech.
 ```bash
 git clone https://github.com/companionintelligence/CI-Home-Assistant.git
 cd CI-Home-Assistant
-cp .env.example .env          # set MASTER_API_KEY and POSTGRES_PASSWORD (openssl rand -hex 32)
+cp .env.example .env          # fill all three required secrets before starting
 docker compose up -d
 docker compose exec ollama ollama pull llama3.2
 curl http://localhost:8080/v1/status -H "Authorization: Bearer $MASTER_API_KEY"
 ```
+
+Set `MASTER_API_KEY`, `POSTGRES_PASSWORD`, and `JWT_SECRET` to different random
+values before starting. The source Compose file exposes Ollama, speaches, and
+the facade only on this computer; Home Assistant connects to the Wyoming bridge
+on port 10700. Replace any older `.env` value of `change-me-in-production`.
 
 For fully local speech, start the speaches container too and download its models once:
 

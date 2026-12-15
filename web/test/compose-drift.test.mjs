@@ -18,8 +18,15 @@ for (const service of ['ci-server', 'voice-bridge']) {
     assert.deepEqual(Object.keys(release.services[service].environment).sort(), repoEnv);
   });
 
-  test(`${service}: same published ports`, () => {
-    assert.deepEqual(release.services[service].ports, repo.services[service].ports);
+  test(`${service}: intended published ports`, () => {
+    if (service === 'ci-server') {
+      // The source stack serves local development. The public setup checker
+      // reaches the release facade from a browser on another machine.
+      assert.deepEqual(repo.services[service].ports, ['127.0.0.1:8080:8080']);
+      assert.deepEqual(release.services[service].ports, ['8080:8080']);
+    } else {
+      assert.deepEqual(release.services[service].ports, repo.services[service].ports);
+    }
   });
 
   test(`${service}: uses a published image`, () => {

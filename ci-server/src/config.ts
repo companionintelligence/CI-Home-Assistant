@@ -11,6 +11,8 @@ function flag(value: string | undefined, fallback: boolean): boolean {
   return ['1', 'true', 'yes', 'on'].includes(value.trim().toLowerCase());
 }
 
+const masterApiKey = process.env.MASTER_API_KEY || '';
+
 export const config = {
   port: parseInt(process.env.PORT || '8080', 10),
   nodeEnv: process.env.NODE_ENV || 'development',
@@ -64,10 +66,10 @@ export const config = {
   memoryPlatform: process.env.CI_MEMORY_PLATFORM || 'ha-voice-pe',
 
   // Auth
-  // No fallback on purpose: when MASTER_API_KEY is unset, authMiddleware
-  // rejects every request rather than accepting a well-known default key.
-  masterApiKey: process.env.MASTER_API_KEY || '',
-  jwtSecret: process.env.JWT_SECRET || 'change-me-in-production',
+  // Old source .env examples used this public value. Treat it like an unset
+  // key so upgrades fail closed until the operator replaces it.
+  masterApiKey: masterApiKey === 'change-me-in-production' ? '' : masterApiKey,
+  jwtSecret: process.env.JWT_SECRET || '',
 
   // Rate limiting
   rateLimitWindowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS || '60000', 10),

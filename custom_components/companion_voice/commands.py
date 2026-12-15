@@ -19,8 +19,12 @@ def validate(payload: Any, allowed_domains: list[str]) -> str | None:
     if command not in COMMANDS:
         return f"command must be one of {', '.join(COMMANDS)}"
     if command == "get_state":
-        if not _entity_id(payload.get("entity_id")):
+        entity_id = payload.get("entity_id")
+        if not _entity_id(entity_id):
             return "entity_id must look like domain.object_id"
+        domain = entity_id.split(".", 1)[0]
+        if domain not in allowed_domains:
+            return f"domain {domain!r} is not allowed"
     if command == "call_service":
         domain = payload.get("domain")
         service = payload.get("service")
