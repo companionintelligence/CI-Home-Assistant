@@ -28,7 +28,7 @@ export function authMiddleware(req: Request, res: Response, next: NextFunction):
   // Fail closed: an unconfigured master key must never mean "allow everyone".
   if (!config.masterApiKey) {
     logger.error(
-      'MASTER_API_KEY is not set – refusing every authenticated request. Set MASTER_API_KEY to enable the API.',
+      'MASTER_API_KEY is missing or still set to the example value – refusing every authenticated request. Set a unique MASTER_API_KEY to enable the API.',
       { path: req.path }
     );
     res.status(503).json(

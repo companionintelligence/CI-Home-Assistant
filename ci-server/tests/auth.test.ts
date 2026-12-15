@@ -52,6 +52,13 @@ describe('authMiddleware', () => {
     expect(res.body.error.code).toBe('auth_not_configured');
   });
 
+  it('fails closed when an old example master key is still configured', async () => {
+    const app = appWithMasterKey('change-me-in-production');
+    const res = await request(app).get('/v1/models').set({ Authorization: 'Bearer change-me-in-production' });
+    expect(res.status).toBe(503);
+    expect(res.body.error.code).toBe('auth_not_configured');
+  });
+
   it('fails closed even when no key is presented and none is configured', async () => {
     const app = appWithMasterKey('');
     const res = await request(app).get('/v1/models');

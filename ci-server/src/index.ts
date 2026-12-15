@@ -7,7 +7,7 @@ import { logger } from './logger';
 // by request.
 if (!config.masterApiKey) {
   logger.error(
-    'MASTER_API_KEY is not set – all /v1 endpoints will refuse requests. Set MASTER_API_KEY (see .env.example) before serving traffic.'
+    'MASTER_API_KEY is missing or still set to the example value – all /v1 endpoints will refuse requests. Set a unique MASTER_API_KEY (see .env.example) before serving traffic.'
   );
 }
 

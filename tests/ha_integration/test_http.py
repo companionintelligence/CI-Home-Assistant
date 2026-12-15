@@ -123,6 +123,22 @@ async def test_get_state_returns_the_state_and_attributes(hass, hass_client_no_a
     }
 
 
+async def test_get_state_refuses_a_domain_outside_the_allowlist(hass, hass_client_no_auth):
+    await setup_views(hass)
+    add_hub_entry(hass)
+    hass.states.async_set("person.owner", "home", {"private_location": "secret"})
+    client = await hass_client_no_auth()
+    resp = await client.post(
+        COMMAND_PATH,
+        json={"command": "get_state", "entity_id": "person.owner"},
+        headers=COMMAND_HEADERS,
+    )
+    assert resp.status == 400
+    body = await resp.json()
+    assert "not allowed" in body["error"]
+    assert "secret" not in str(body)
+
+
 async def test_call_service_runs_an_allowed_service(hass, hass_client_no_auth):
     await setup_views(hass)
     add_hub_entry(hass)
