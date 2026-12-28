@@ -17,7 +17,7 @@ Home Assistant Voice PE integration for Companion Intelligence — voice pipelin
 ## Stack
 
 - `voice-bridge/`: Python 3.12, asyncio, `wyoming` (Wyoming TCP server for Home Assistant)
-- `ci-server/`: Node 20, TypeScript, Express (OpenAI-compatible facade)
+- `ci-server/`: Node 26, TypeScript, Express (OpenAI-compatible facade)
 - `web/`: static site for https://ha.ci.computer, deployed as a Cloudflare Worker with wrangler
 - Docker Compose for the full stack
 
