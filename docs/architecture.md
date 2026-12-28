@@ -15,7 +15,7 @@ the published images do not contain them. See
 
 | Written as | Means |
 |---|---|
-| `ci-server/` (a directory, lowercase, with a slash) | The voice facade in this repository: Node 20, TypeScript, Express, an OpenAI-compatible API on HTTP 8080. The Docker context of the image `ci-ha-voice-server`. **Not** CI-Server. |
+| `ci-server/` (a directory, lowercase, with a slash) | The voice facade in this repository: Node 26, TypeScript, Express, an OpenAI-compatible API on HTTP 8080. The Docker context of the image `ci-ha-voice-server`. **Not** CI-Server. |
 | CI-Server (capitalized, no slash) | Companion Memory, the memory brain of the platform, in the repository `companionintelligence/CI-Server`. The memory API is under `<origin>/api`. |
 | CI-Hub | Companion Hub, the app runtime and inference pool, in the repository `companionintelligence/CI-Hub`. It hosts the store listing `ci-ha-voice`. Not the Portal (`hub.ci.computer` is the Portal). |
 
