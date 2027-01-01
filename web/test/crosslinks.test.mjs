@@ -160,3 +160,23 @@ test('styles.css never hides the header Buy link', () => {
     }
   }
 });
+
+test('setup stays available in the phone navigation and hero', () => {
+  const html = read('index.html');
+  assert.match(region(html, 'header'), /href="#setup">Set up</);
+  assert.match(html, /class="button primary" href="#setup">Start setup</);
+  const css = read('styles.css');
+  for (const rule of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    if (rule[1].includes('.nav-tiny')) assert.doesNotMatch(rule[2], /display\s*:\s*none/);
+  }
+});
+
+test('both pages link the current stylesheet bytes', async () => {
+  const { createHash } = await import('node:crypto');
+  for (const path of ['styles.css', 'brand/tokens.css']) {
+    const version = createHash('sha256').update(read(path)).digest('hex').slice(0, 16);
+    for (const file of ['index.html', '404.html']) {
+      assert.ok(read(file).includes(`href="/${path}?v=${version}"`), `Update ${file} with ${path}?v=${version}`);
+    }
+  }
+});
